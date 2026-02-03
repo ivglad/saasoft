@@ -3,7 +3,7 @@ services:
     build:
       context: ./docker/nginx
     ports:
-      - "8555:80"
+      - "${NGINX_PORT:-8555}:80"
     depends_on:
       - frontend
     networks:
