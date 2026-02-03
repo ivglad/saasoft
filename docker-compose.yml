@@ -1,0 +1,28 @@
+services:
+  nginx:
+    build:
+      context: ./docker/nginx
+    ports:
+      - "8555:80"
+    depends_on:
+      - frontend
+    networks:
+      - saasoft-network
+
+  frontend:
+    build:
+      context: .
+      dockerfile: ./docker/frontend/Dockerfile
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    environment:
+      - WATCH_FILES=true
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
+    networks:
+      - saasoft-network
+
+networks:
+  saasoft-network:
+    driver: bridge
